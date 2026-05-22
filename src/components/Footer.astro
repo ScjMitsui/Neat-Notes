@@ -1,0 +1,19 @@
+---
+import { site } from '@constants/site';
+const year = new Date().getFullYear();
+---
+
+<footer class="border-rule border-t">
+  <div
+    class="mono text-subtle mx-auto flex max-w-6xl flex-col items-start justify-between gap-2 px-6 py-6 text-[11px] tracking-wider uppercase md:flex-row md:items-center md:px-8"
+  >
+    <span>© {year} {site.author}</span>
+    <span class="flex items-center gap-3">
+      <a href="/rss.xml" class="hover:text-accent transition-colors">RSS</a>
+      <span class="text-rule">·</span>
+      <a href="/sitemap-index.xml" class="hover:text-accent transition-colors">Sitemap</a>
+      <span class="text-rule">·</span>
+      <a href={site.social.email} class="hover:text-accent transition-colors">Email</a>
+    </span>
+  </div>
+</footer>

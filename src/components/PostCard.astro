@@ -1,0 +1,51 @@
+---
+import type { Post } from '@lib/posts';
+import { tagSlug } from '@lib/posts';
+import { formatDate } from '@lib/format';
+
+interface Props {
+  post: Post;
+  compact?: boolean;
+}
+
+const { post, compact = false } = Astro.props;
+const { title, description, date, tags } = post.data;
+const href = `/posts/${post.id}/`;
+---
+
+<article class="group">
+  <a href={href} class="block">
+    <h2
+      class:list={[
+        'text-fg group-hover:text-accent font-semibold tracking-tight transition-colors',
+        compact ? 'text-lg' : 'text-xl md:text-2xl',
+      ]}
+    >
+      {title}
+    </h2>
+  </a>
+  <div class="mono text-subtle mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] tracking-wider uppercase">
+    <time datetime={date.toISOString()}>{formatDate(date)}</time>
+    {
+      tags.length > 0 && (
+        <>
+          <span class="text-rule">·</span>
+          <span class="flex flex-wrap gap-1.5">
+            {tags.slice(0, 4).map((t) => (
+              <a href={`/tags/${tagSlug(t)}/`} class="chip chip-link normal-case">
+                #{t}
+              </a>
+            ))}
+          </span>
+        </>
+      )
+    }
+  </div>
+  {
+    !compact && description && (
+      <p class="text-muted mt-3 leading-relaxed">
+        {description}
+      </p>
+    )
+  }
+</article>

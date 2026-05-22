@@ -1,0 +1,37 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import PostCard from '@components/PostCard.astro';
+import { getAllPosts, getAllTags, tagSlug } from '@lib/posts';
+
+export async function getStaticPaths() {
+  const tags = await getAllTags();
+  const posts = await getAllPosts();
+  return tags.map(({ tag }) => ({
+    params: { tag: tagSlug(tag) },
+    props: {
+      tag,
+      posts: posts.filter((p) => p.data.tags.includes(tag)),
+    },
+  }));
+}
+
+const { tag, posts } = Astro.props;
+---
+
+<BaseLayout title={`#${tag}`} description={`Posts tagged with ${tag}.`}>
+  <header class="border-rule border-b pb-6">
+    <p class="mono text-subtle text-[11px] tracking-wider uppercase">
+      <a href="/tags" class="hover:text-accent transition-colors">← All tags</a>
+    </p>
+    <h1 class="text-fg mt-3 font-serif text-3xl font-semibold tracking-tight md:text-4xl">
+      #{tag}
+    </h1>
+    <p class="mono text-subtle mt-2 text-[11px] tracking-wider uppercase">
+      {posts.length} {posts.length === 1 ? 'entry' : 'entries'}
+    </p>
+  </header>
+
+  <div class="mt-10 flex flex-col gap-8">
+    {posts.map((post) => <PostCard post={post} />)}
+  </div>
+</BaseLayout>

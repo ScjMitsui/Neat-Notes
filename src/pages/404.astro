@@ -1,0 +1,19 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="404">
+  <section class="flex flex-col items-start gap-6 py-16">
+    <p class="mono text-subtle text-[11px] tracking-wider uppercase">// 404 — not found</p>
+    <h1 class="text-fg text-5xl font-semibold tracking-tight">Nothing here.</h1>
+    <p class="text-muted max-w-prose leading-relaxed">
+      The page you're after has either moved, been renamed, or never existed. The catalog of
+      what does exist is one click away.
+    </p>
+    <p class="mono text-subtle text-[11px] tracking-wider uppercase">
+      <a href="/" class="hover:text-accent transition-colors">← Home</a>
+      <span class="text-rule mx-2">·</span>
+      <a href="/posts" class="hover:text-accent transition-colors">Notes →</a>
+    </p>
+  </section>
+</BaseLayout>

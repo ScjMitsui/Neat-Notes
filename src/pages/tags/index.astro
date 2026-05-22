@@ -1,0 +1,37 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { getAllTags, tagSlug } from '@lib/posts';
+
+const tags = await getAllTags();
+const max = Math.max(1, ...tags.map((t) => t.count));
+const sizeFor = (c: number) => {
+  const r = c / max;
+  if (r > 0.7) return 'text-2xl';
+  if (r > 0.4) return 'text-xl';
+  if (r > 0.2) return 'text-lg';
+  return 'text-base';
+};
+---
+
+<BaseLayout title="Tags" description="Browse posts by tag.">
+  <header class="border-rule border-b pb-6">
+    <h1 class="text-fg text-3xl font-semibold tracking-tight md:text-4xl">Tags</h1>
+    <p class="mono text-subtle mt-2 text-[11px] tracking-wider uppercase">
+      {tags.length} tags
+    </p>
+  </header>
+
+  <div class="mt-10 flex flex-wrap items-baseline gap-x-4 gap-y-3">
+    {
+      tags.map((t) => (
+        <a
+          href={`/tags/${tagSlug(t.tag)}/`}
+          class:list={['text-fg hover:text-accent leading-none transition-colors', sizeFor(t.count)]}
+        >
+          <span class="font-serif">#{t.tag}</span>
+          <span class="mono text-subtle ml-1 text-xs">{t.count}</span>
+        </a>
+      ))
+    }
+  </div>
+</BaseLayout>

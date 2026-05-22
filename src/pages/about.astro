@@ -1,0 +1,32 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { site } from '@constants/site';
+---
+
+<BaseLayout title="About" description={`About ${site.title}.`}>
+  <article class="prose-academic">
+    <h1>About</h1>
+    <p class="mono text-subtle text-[11px] tracking-wider uppercase">// who, what, why</p>
+
+    <p>
+      <em>{site.title}</em> is a clean, academic-flavored Astro theme for a personal notebook, blog,
+      or research journal. Edit this page in <code>src/pages/about.astro</code> to tell readers about
+      yourself.
+    </p>
+
+    <p>What this theme ships with:</p>
+    <ul>
+      <li><strong>Typography-first design</strong> — Source Serif 4 + JetBrains Mono.</li>
+      <li><strong>Dark / light mode</strong> with no FOUC, persisted in localStorage.</li>
+      <li><strong>Tag cloud, year-grouped index, RSS, sitemap</strong> — out of the box.</li>
+      <li><strong>Markdown + MDX</strong> with KaTeX math and Shiki code highlighting.</li>
+      <li><strong>Subtle animated background</strong> with reduced-motion fallback.</li>
+    </ul>
+
+    <h2>Elsewhere</h2>
+    <ul>
+      <li><a class="link" href={site.social.github} rel="me noopener" target="_blank">GitHub</a></li>
+      <li><a class="link" href="/rss.xml">RSS</a></li>
+    </ul>
+  </article>
+</BaseLayout>

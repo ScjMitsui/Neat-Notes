@@ -1,0 +1,51 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { getAllPosts, postsByYear, tagSlug } from '@lib/posts';
+import { formatDate } from '@lib/format';
+
+const posts = await getAllPosts();
+const groups = postsByYear(posts);
+---
+
+<BaseLayout title="Notes" description="All notes, chronological.">
+  <header class="border-rule border-b pb-6">
+    <h1 class="text-fg text-3xl font-semibold tracking-tight md:text-4xl">Notes</h1>
+    <p class="mono text-subtle mt-2 text-[11px] tracking-wider uppercase">
+      {posts.length} entries
+    </p>
+  </header>
+
+  <div class="mt-10 flex flex-col gap-12">
+    {
+      groups.map((g) => (
+        <section>
+          <h2 class="mono text-subtle mb-4 text-xs tracking-wider uppercase">— {g.year}</h2>
+          <ul class="flex flex-col">
+            {g.posts.map((post) => (
+              <li class="border-rule border-b py-3 last:border-b-0">
+                <a href={`/posts/${post.id}/`} class="group flex items-baseline gap-4">
+                  <time
+                    datetime={post.data.date.toISOString()}
+                    class="mono text-subtle w-24 shrink-0 text-[11px] tracking-wider uppercase"
+                  >
+                    {formatDate(post.data.date)}
+                  </time>
+                  <span class="text-fg group-hover:text-accent flex-1 transition-colors">{post.data.title}</span>
+                </a>
+                {post.data.tags.length > 0 && (
+                  <div class="ml-28 mt-1 flex flex-wrap gap-1.5">
+                    {post.data.tags.slice(0, 3).map((t) => (
+                      <a href={`/tags/${tagSlug(t)}/`} class="chip chip-link normal-case">
+                        #{t}
+                      </a>
+                    ))}
+                  </div>
+                )}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+  </div>
+</BaseLayout>

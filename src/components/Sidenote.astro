@@ -1,0 +1,46 @@
+---
+interface Props {
+  label?: string;
+}
+const { label = '*' } = Astro.props;
+---
+
+<span class="sidenote-wrap">
+  <span class="sidenote-marker">{label}</span>
+  <span class="sidenote-body">
+    <slot />
+  </span>
+</span>
+
+<style>
+  .sidenote-wrap {
+    position: relative;
+  }
+  .sidenote-marker {
+    color: var(--color-accent);
+    font-family: var(--font-mono);
+    font-size: 0.75em;
+    vertical-align: super;
+    line-height: 0;
+  }
+  .sidenote-body {
+    display: block;
+    margin: 0.5rem 0 0;
+    padding-left: 1rem;
+    border-left: 2px solid var(--color-rule);
+    font-size: 0.875rem;
+    color: var(--color-muted);
+    line-height: 1.55;
+  }
+  @media (min-width: 1024px) {
+    .sidenote-body {
+      position: absolute;
+      top: 0;
+      left: calc(100% + 2rem);
+      width: 14rem;
+      margin: 0;
+      padding-left: 0;
+      border-left: 0;
+    }
+  }
+</style>

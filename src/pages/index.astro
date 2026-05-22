@@ -1,0 +1,39 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import PostCard from '@components/PostCard.astro';
+import { getAllPosts } from '@lib/posts';
+import { site } from '@constants/site';
+
+const posts = (await getAllPosts()).slice(0, 5);
+---
+
+<BaseLayout>
+  <section class="border-rule border-b pb-10">
+    <p class="mono text-subtle text-[11px] tracking-wider uppercase">// {site.author}</p>
+    <h1 class="text-fg mt-3 text-3xl leading-tight font-semibold tracking-tight md:text-4xl">
+      {site.title}
+    </h1>
+    <p class="text-muted mt-4 max-w-prose text-lg leading-relaxed">
+      {site.tagline}
+    </p>
+    <p class="mono text-subtle mt-5 flex flex-wrap items-center gap-2 text-[11px] tracking-wider uppercase">
+      <a href="/posts" class="hover:text-accent transition-colors">Notes →</a>
+      <span class="text-rule">·</span>
+      <a href="/tags" class="hover:text-accent transition-colors">Tags</a>
+      <span class="text-rule">·</span>
+      <a href="/about" class="hover:text-accent transition-colors">About</a>
+      <span class="text-rule">·</span>
+      <a href={site.social.email} class="hover:text-accent transition-colors">Email</a>
+    </p>
+  </section>
+
+  <section class="mt-10">
+    <h2 class="rule mb-8">Recent notes</h2>
+    <div class="flex flex-col gap-8">
+      {posts.map((post) => <PostCard post={post} />)}
+    </div>
+    <p class="mono text-subtle mt-10 text-[11px] tracking-wider uppercase">
+      <a href="/posts" class="hover:text-accent transition-colors">All notes →</a>
+    </p>
+  </section>
+</BaseLayout>
